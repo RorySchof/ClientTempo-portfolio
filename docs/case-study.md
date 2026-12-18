@@ -135,7 +135,7 @@ Billing webhooks verify Stripe signatures before any entitlement change. Stripe 
 
 If processing fails, a later retry still has to be able to complete the work. Duplicate delivery and failed attempts are both part of the design. Client-facing billing errors stay generic, so Stripe exception text is not returned to the browser.
 
-Verification for these paths includes local billing, webhook-retry, credit-safety, inbound-email, and usage-recording checks. Those checks are described in [testing.md](testing.md). They are private development aids, not a public CI suite.
+Verification for these paths includes local billing, webhook-retry, credit-safety, inbound-email, and usage-recording checks, plus development-branch Vitest, Redis integration, Playwright, and GitHub Actions coverage. That testing work is described in [testing.md](testing.md).
 
 ### Tradeoffs
 
@@ -243,9 +243,9 @@ Several decisions follow from operating ClientTempo alone:
 - Put commercial rules on the server.
 - Make external events safe to retry.
 - Keep prompts and production source private.
-- Be precise about testing maturity rather than implying a large QA organization.
+- Test the commercial and reliability paths that move money, usage, and customer messages.
 
-Failure recovery is part of ordinary operation: a failed generation restores usage, a retried billing event must not grant twice, and a failed inbound attempt must remain retryable where duplicate protection is in use. The current testing posture, including what is verified and what is not, is described in [testing.md](testing.md). The public/private split is described in [disclosure.md](disclosure.md).
+Failure recovery is part of ordinary operation: a failed generation restores usage, a retried billing event must not grant twice, and a failed inbound attempt must remain retryable where duplicate protection is in use. The testing environments, suites, and technical boundaries are described in [testing.md](testing.md). The public/private split is described in [disclosure.md](disclosure.md).
 
 ## Summary
 

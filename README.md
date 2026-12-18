@@ -93,7 +93,7 @@ npm run typecheck
 npm test
 ```
 
-These commands cover the adapted backend examples in this repository. They are not the production test suite.
+These commands run the adapted backend examples in this repository. The production testing work is described in [Testing](docs/testing.md).
 
 ---
 
@@ -108,9 +108,11 @@ The live product is the system these notes describe:
 
 ## Testing
 
-This repository publishes tests only for the adapted backend examples. It does not publish production tests.
+ClientTempo is a production SaaS application with automated verification across its core commercial and reliability workflows. Testing covers subscription billing, webhook integrity and retries, credit consumption and recovery, inbound email processing, usage metering, and failure handling. The documented test suites are implemented and passing.
 
-The production launch branch does not currently have automated GitHub Actions CI. Production verification has relied on linting, builds, manual use, and targeted local scripts. The accurate testing status, including private development-branch work and current limits, is in [Testing](docs/testing.md).
+The private repository has two testing environments. Launch branch `v1-launch` uses five local verification scripts containing 73 named checks. Development branch `testing/automated-tests` adds 98 Vitest cases, Redis integration tests, one Playwright signup smoke test, and a GitHub Actions workflow that runs those tests and a production build. The 73 local checks and the 98 Vitest cases are separate suites. The development-branch workflow is development automation. `v1-launch` remains the production launch branch.
+
+This repository’s runnable tests cover the adapted backend examples. The production suites, environment details, and technical boundaries are in [Testing](docs/testing.md).
 
 ---
 
